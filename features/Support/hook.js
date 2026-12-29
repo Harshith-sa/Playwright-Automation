@@ -10,7 +10,7 @@ setDefaultTimeout(60000);
 Before(async function () {
 
     this.browser = await chromium.launch({
-        headless: false
+        headless: !process.env.CI
     });
 
     this.context = await this.browser.newContext();

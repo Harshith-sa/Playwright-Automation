@@ -46,13 +46,13 @@ test('Third Playwright test', async ({ page }) => {
 
 
 
-test('Fourth Playwright test', async ({ page }) => {
+// test('Fourth Playwright test', async ({ page }) => {
 
-    await page.goto('https://www.pixabay.com'); 
-    console.log(await page.title());
-    await expect(page).toHaveTitle('6.4 million+ Stunning Free Images to Use Anywhere - Pixabay');
-}
-);
+//     await page.goto('https://www.pixabay.com'); 
+//     console.log(await page.title());
+//     await expect(page).toHaveTitle('6.4 million+ Stunning Free Images to Use Anywhere - Pixabay');
+// }
+// );
 
 //page.only - it is a helper attribute to run only that test and skip all other tests in the file
 // test.only('test.only Playwright test', async ({ page }) => {

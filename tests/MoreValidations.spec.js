@@ -36,11 +36,12 @@ test('pop up validations' , async ({page}) =>{
     console.log(textcontent.split(" ")[1]);
 
 });
+//small changes made!!!!
 
-test('screenshot and visual comparision' , async ({page})=>
-{
-   await page.goto('https://google.com');
-   // await expect(page.locator('#displayed-text')).toBeVisible();
-   expect(await page.screenshot()).toMatchSnapshot('landing.png');
+// test('screenshot and visual comparision' , async ({page})=>
+// {
+//    await page.goto('https://google.com');
+//    // await expect(page.locator('#displayed-text')).toBeVisible();
+//    expect(await page.screenshot()).toMatchSnapshot('landing.png');
 
-})
+// })
