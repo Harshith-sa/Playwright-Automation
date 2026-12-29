@@ -19,5 +19,8 @@
     "allure": "^3.34.1",
     "allure-playwright": "^3.16.0",
     "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0"
   }
 }

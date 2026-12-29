@@ -45,7 +45,7 @@ test('Dropdown Playwright test', async ({ page }) => {
 
     console.log("the class='blinkingText' is present ")
 
-    await page.pause();
+    //await page.pause();
 });
 
 test('child window playwright test', async ({ browser }) =>{
@@ -68,7 +68,7 @@ test('child window playwright test', async ({ browser }) =>{
     const arraytext = text.split('@');
     const rEmail = arraytext[1].split('.com')[0];
     console.log(rEmail);
-    await page.pause();
+    //await page.pause();
     await page.locator('#username').fill(rEmail);
     console.log(await page.locator('#username').inputValue());
  })
