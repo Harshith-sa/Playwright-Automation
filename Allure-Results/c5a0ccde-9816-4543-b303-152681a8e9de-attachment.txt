@@ -1,5 +1,0 @@
-[ 'ADIDAS ORIGINAL', 'ZARA COAT 3', 'iphone 13 pro' ]
-Condition satisfied and product name is matching!!!
-Generated Order ID: | 6b2a1c93e8731b3270ebdfbf |
-Matching Order Found: 6b2a1c93e8731b3270ebdfbf
-Order ID successfully validated!

@@ -1,8 +1,20 @@
-
-# Playwright
+# Dependencies
 node_modules/
+
+# Playwright reports
 /test-results/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+# Allure reports
+Allure-Results/
+allure-results/
+allure-report/
+
+# Authentication and environment
+state.json
+.env
+.env.*
+!.env.example
