@@ -1,0 +1,85 @@
+
+const { expect } = require('@playwright/test');
+
+class MyOrders {
+
+    constructor(page) {
+        this.page = page;
+        this.myOrdersBtn = page.locator("button[routerlink*='myorders']");
+        this.orderId = null;
+        this.rows = page.locator("tbody tr");
+        this.orderDetails = page.locator(".col-text");
+    }
+
+    async getmyOrdersInfo() {
+
+        // Capture the generated order ID
+        this.orderId = (await this.page
+            .locator('.em-spacer-1 .ng-star-inserted')
+            .textContent()).trim();
+
+        console.log("Generated Order ID:", this.orderId);
+
+        // Validate order confirmation
+        await expect(this.page.locator('.hero-primary'))
+            .toHaveText(' Thankyou for the order. ');
+    }
+
+    async navigateToMyorders() {
+
+        await expect(this.myOrdersBtn).toBeVisible();
+        await expect(this.myOrdersBtn).toBeEnabled();
+
+        // Wait for the payment overlay to disappear
+        await expect(this.page.locator('.payment')).toBeHidden();
+
+        // Click My Orders
+        await this.myOrdersBtn.click();
+
+        // Wait until order rows are visible
+        await expect(this.rows.first()).toBeVisible();
+
+        const rowCount = await this.rows.count();
+        let orderFound = false;
+
+        // Find matching order ID
+        for (let i = 0; i < rowCount; i++) {
+
+            const rowOrderId = await this.rows
+                .nth(i)
+                .locator("th")
+                .textContent();
+
+            if (this.orderId.includes(rowOrderId.trim())) {
+
+                console.log("Matching Order Found:", rowOrderId.trim());
+
+                // Click View button
+                // await this.rows.nth(i)
+                //     .getByRole('button', { name: 'View' })
+                //     .click({ delay : 30000 });
+                await this.rows.nth(i)
+                    .getByRole('button', { name: 'View' })
+                    .click();
+
+                // orderFound = true;
+                break;
+            }
+        }
+
+        // Fail if order is not found
+        // expect(orderFound).toBeTruthy();
+
+        // Validate order details page
+        await expect(this.orderDetails).toBeVisible();
+
+        const orderIdDetails = await this.orderDetails.textContent();
+
+        expect(this.orderId.includes(orderIdDetails.trim()))
+            .toBeTruthy();
+
+        console.log("Order ID successfully validated!");
+    }
+}
+
+module.exports = { MyOrders };
