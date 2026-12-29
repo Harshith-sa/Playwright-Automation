@@ -18,7 +18,7 @@ export default defineConfig({
 ],
   use: {
     browserName: 'chromium',
-     headless: !process.env.CI,
+    headless: process.env.CI === 'true',
     actionTimeout: 30000,
     navigationTimeout: 30000,
     screenshot : 'only-on-failure',
