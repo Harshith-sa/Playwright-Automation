@@ -1,5 +1,6 @@
 const { test, expect } = require('@playwright/test');
 
+// Practising GitHub Actions CI/CD push trigger
 test('Ekart application test', async ({ page }) => {
     const eMail = 'harshi123@gmail.com';
     const products = page.locator('.card-body');
